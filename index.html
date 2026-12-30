@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buah Segar - Toko Buah</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="keranjang.css">
+</head>
+<body>
+  <section id="auth">
+    <div class="auth-hero">
+      <div class="fruits">🍉 🥭 🍍<br>🍓 🍊 🍇</div>
+      <h1>Kebun Segar</h1>
+      <p>Buah matang pilihan, diantar ke rumah Anda.</p>
+    </div>
+    <form id="authForm">
+      <h2 id="authTitle">Masuk</h2>
+      <label>Username <input id="user" required minlength="3" autocomplete="username"></label>
+      <label>Password <input id="pass" type="password" required minlength="4" autocomplete="current-password"></label>
+      <label class="check"><input type="checkbox" onchange="pass.type = this.checked ? 'text' : 'password'"> Tampilkan password</label>
+      <p id="msg" role="alert"></p>
+      <button id="authBtn">Masuk</button>
+      <button type="button" class="link" id="switch">Belum punya akun? Daftar</button>
+    </form>
+  </section>
+
+  <div id="shop" hidden>
+    <header>
+      <b>🍊 Buah Segar</b>
+      <nav>
+        <a href="#produk">Buah</a>
+        <a href="#keranjang">Keranjang (<span id="count">0</span>)</a>
+        <a href="#alamat">Alamat</a>
+        <button id="logout">Keluar</button>
+      </nav>
+    </header>
+    <main>
+      <div class="promo">Gratis senyum di setiap pesanan</div>
+      <div class="banner">
+        <div>
+          <p>Halo, <span id="name"></span></p>
+          <h1>Buah segar, langsung ke pintu rumah</h1>
+          <a class="cta" href="#produk">Belanja sekarang</a>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span>🍉</span><span>🍍</span><span>🥭</span><span>🍓</span></div>
+      </div>
+      <div class="features">
+        <div>🌿<b>Buah pilihan</b>Disortir sebelum dikirim</div>
+        <div>🛵<b>Diantar</b>Sampai ke alamat Anda</div>
+        <div>💳<b>Bayar mudah</b>Tunai atau transfer</div>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Cari buah..." aria-label="Cari buah">
+        <button class="chip on" data-f="">Semua</button>
+        <button class="chip" data-f="Mangga,Semangka,Pisang,Nanas">Tropis</button>
+        <button class="chip" data-f="Apel,Jeruk,Anggur,Stroberi">Lainnya</button>
+      </div>
+      <h2 id="produk">Buah segar</h2>
+      <div id="products" class="grid"></div>
+
+      <section id="keranjang" class="box">
+        <h2>Keranjang</h2>
+        <ul id="cart"></ul>
+        <p class="total">Total: <span id="total">Rp 0</span></p>
+        <label>Alamat pengiriman <textarea id="ship" rows="2"></textarea></label>
+        <label>Metode pembayaran
+          <select id="method"><option value="cash">Tunai (bayar di tempat)</option><option value="transfer">Transfer bank</option></select></label>
+        <label id="cashBox">Uang yang disiapkan (Rp) <input id="paid" type="number" min="0" step="1000"></label>
+        <label id="bankBox" hidden>Pilih bank <select id="bank"><option>BCA</option><option>BRI</option><option>BNI</option><option>Mandiri</option></select></label>
+        <p>PPN Rp 2.000 ditambahkan di struk.</p>
+        <button id="checkout">Pesan sekarang</button>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section id="alamat" class="box">
+        <h2>Alamat toko</h2>
+        <p>Jl. Contoh Buah No. 10, Kota Anda<br>
+        Buka setiap hari, 08.00 – 20.00<br>
+        WhatsApp: 0812-0000-0000</p>
+        <iframe title="Peta toko" src="https://www.google.com/maps?q=Indonesia&output=embed" loading="lazy"></iframe>
+      </section>
+      <p style="margin-top:20px;font-size:12px">Foto online: <a href="https://en.wikipedia.org/wiki/Fruit">Wikipedia / Wikimedia Commons</a>. Foto cadangan: <a href="https://github.com/fruits-360/fruits-360-100x100">Fruits-360, Mihai Oltean</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</p>
+    </main>
+  <footer>
+    <div><b>🍊 Kebun Segar</b><p>Toko buah segar untuk keluarga.</p></div>
+    <div><b>Cara pesan</b><ol><li>Pilih buah</li><li>Isi alamat dan pembayaran</li><li>Simpan struk</li></ol></div>
+    <div><b>Hubungi kami</b><p>Jl. Contoh Buah No. 10<br>WhatsApp 0812-0000-0000</p></div>
+  </footer>
+  </div>
+  <div id="toast" role="status"></div>
+  <dialog id="receipt"><div id="slip"></div><button onclick="print()">Cetak struk</button> <button onclick="receipt.close()">Tutup</button></dialog>
+  <script src="script.js"></script>
+  <script src="struk.js"></script>
+  <script src="tampilan.js"></script>
+  <script src="keranjang.js"></script>
+  <script src="qris.js"></script>
+</body>
+</html>
